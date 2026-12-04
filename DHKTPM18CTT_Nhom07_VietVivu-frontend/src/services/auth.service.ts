@@ -17,7 +17,9 @@ export const login = async (data: AuthenticationRequest) => {
 // login với Google — backend yêu cầu gửi code query param
 export const loginWithGoogle = async (code: string) => {
   const res = await api.post<ApiResponse<AuthenticationResponse>>(
-    `http://localhost:8080/vietvivu/auth/outbound/authentication?code=${code}`
+    "/auth/outbound/authentication",
+    null,
+    { params: { code } }
   );
   return res.data.result;
 };

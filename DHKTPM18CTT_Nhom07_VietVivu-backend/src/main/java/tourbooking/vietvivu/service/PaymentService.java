@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,6 +39,9 @@ public class PaymentService {
     private final BookingRepository bookingRepository;
     private final EmailService emailService;
 
+    @Value("${app.frontend-url}")
+    private String frontendUrl;
+
     public Map<String, Object> createPayment(PaymentRequest request) throws Exception {
 
         long orderCode = System.currentTimeMillis() / 1000;
@@ -46,8 +50,8 @@ public class PaymentService {
                 .orderCode(orderCode)
                 .amount(request.getAmount())
                 .description("Thanh toán tour #")
-                .returnUrl("http://localhost:5173/payment-success")
-                .cancelUrl("http://localhost:5173/payment-cancel")
+                .returnUrl(frontendUrl + "/payment-success")
+                .cancelUrl(frontendUrl + "/payment-cancel")
                 .item(PaymentLinkItem.builder()
                         .name("Thanh toán tour")
                         .price(request.getAmount())
